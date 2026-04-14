@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tideline — A Design Language for Surf Apps</title>
+  <meta name="description" content="Tideline is a calm, data-dense design language for surf forecasting, session logging, and spot exploration apps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero-home {
+      padding: var(--s-20) 0 var(--s-16);
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-home::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        radial-gradient(800px 300px at 85% 0%, rgba(255,122,89,0.10), transparent 60%),
+        radial-gradient(600px 400px at 10% 100%, rgba(79,179,201,0.18), transparent 60%);
+    }
+    .hero-home h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 300; font-style: italic;
+      max-width: 14ch;
+    }
+    .hero-home h1 em {
+      font-style: normal; color: var(--coral); font-weight: 400;
+    }
+    section { padding: var(--s-16) 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--s-8); }
+    .section-head h2 { font-size: var(--fs-2xl); font-weight: 300; font-style: italic; }
+
+    .type-row { padding: var(--s-3) 0; border-bottom: 1px dashed var(--border); display: grid; grid-template-columns: 140px 1fr auto; gap: var(--s-4); align-items: baseline; }
+    .type-row:last-child { border-bottom: 0; }
+    .type-row .label { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--surface-dim); }
+    .type-row .meta { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--surface-faint); text-align: right; }
+
+    .principle {
+      padding: var(--s-6);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      background: var(--bg-elevated);
+    }
+    .principle .num {
+      font-family: var(--font-display); font-style: italic; font-weight: 300;
+      font-size: var(--fs-2xl); color: var(--coral); line-height: 1;
+    }
+    .principle h3 { font-size: var(--fs-lg); margin-top: var(--s-3); }
+    .principle p { color: var(--surface-dim); margin-top: var(--s-2); }
+
+    .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+    .cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+    @media (max-width: 860px) { .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; } }
+
+    .footer {
+      padding: var(--s-8) 0;
+      text-align: center; color: var(--surface-faint); font-size: var(--fs-sm);
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav container" style="max-width: none; padding-left: var(--s-8); padding-right: var(--s-8);">
+    <div class="nav-brand">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 14 C 6 10, 10 18, 14 14 S 22 10, 22 14" stroke="#1E6091" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M2 18 C 6 14, 10 22, 14 18 S 22 14, 22 18" stroke="#FF7A59" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      Tideline
+    </div>
+    <div class="nav-links">
+      <a href="#principles">Principles</a>
+      <a href="#color">Color</a>
+      <a href="#type">Type</a>
+      <a href="#components">Components</a>
+      <a href="app.html" class="btn btn-sm btn-primary">View Prototype →</a>
+    </div>
+  </nav>
+
+  <header class="hero-home">
+    <div class="container">
+      <div class="eyebrow">Design Language · v0.1</div>
+      <h1 class="mt-4">A language for <em>reading the ocean.</em></h1>
+      <p class="lede mt-4">
+        Tideline is a design system for surf forecasting, session logging,
+        and spot exploration apps. It borrows from tide charts, nautical
+        almanacs, and the light on water at 6 a.m. to present dense conditions
+        data in a way that is calm, legible, and quietly beautiful.
+      </p>
+      <div class="row mt-6">
+        <a href="app.html" class="btn btn-primary">See the prototype</a>
+        <a href="#principles" class="btn btn-ghost">Read the principles</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRINCIPLES -->
+  <section id="principles">
+    <div class="container">
+      <div class="section-head">
+        <h2>Principles</h2>
+        <span class="eyebrow">01 — 04</span>
+      </div>
+      <div class="cols-4">
+        <div class="principle">
+          <div class="num">01</div>
+          <h3>Data is the hero</h3>
+          <p>Numerics get display type and room to breathe. Chrome, labels, and interactive elements recede so that conditions can be read at a glance.</p>
+        </div>
+        <div class="principle">
+          <div class="num">02</div>
+          <h3>Legible in the sun</h3>
+          <p>Contrast ratios exceed WCAG AA at the smallest sizes. Type is set in Inter at weights 500+ for outdoor readability on salt-flecked screens.</p>
+        </div>
+        <div class="principle">
+          <div class="num">03</div>
+          <h3>Atmosphere over ornament</h3>
+          <p>Color is drawn from the sea and sky at specific hours. Gradients and soft shadows mimic water depth; motion is slow like a long-period swell.</p>
+        </div>
+        <div class="principle">
+          <div class="num">04</div>
+          <h3>Honest about uncertainty</h3>
+          <p>Forecasts are probabilistic. Ranges, confidence bands, and freshness timestamps are first-class citizens — not fine print.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section id="color">
+    <div class="container">
+      <div class="section-head">
+        <h2>Color</h2>
+        <span class="eyebrow">Sea &amp; Sky Palette</span>
+      </div>
+      <p class="lede" style="margin-bottom: var(--s-6);">
+        Core neutrals are cool and oceanic. Warm accents — coral, amber,
+        driftwood — reference sunrise and beach sand, adding warmth where
+        signal matters most (CTAs, live indicators, favorites).
+      </p>
+
+      <h3 class="eyebrow" style="margin-bottom: var(--s-3);">Sea</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#061A2B"></div><div class="swatch-meta"><span class="swatch-name">Abyss</span><span class="swatch-hex">#061A2B</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#0B2C43"></div><div class="swatch-meta"><span class="swatch-name">Deep</span><span class="swatch-hex">#0B2C43</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1E6091"></div><div class="swatch-meta"><span class="swatch-name">Ocean</span><span class="swatch-hex">#1E6091</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#2E89B8"></div><div class="swatch-meta"><span class="swatch-name">Tide</span><span class="swatch-hex">#2E89B8</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#4FB3C9"></div><div class="swatch-meta"><span class="swatch-name">Crest</span><span class="swatch-hex">#4FB3C9</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#A8D5DE"></div><div class="swatch-meta"><span class="swatch-name">Shallow</span><span class="swatch-hex">#A8D5DE</span></div></div>
+      </div>
+
+      <h3 class="eyebrow" style="margin:var(--s-8) 0 var(--s-3);">Shore</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#F4F7F9"></div><div class="swatch-meta"><span class="swatch-name">Foam</span><span class="swatch-hex">#F4F7F9</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E4ECF0"></div><div class="swatch-meta"><span class="swatch-name">Mist</span><span class="swatch-hex">#E4ECF0</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E8DFCF"></div><div class="swatch-meta"><span class="swatch-name">Sand</span><span class="swatch-hex">#E8DFCF</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#8A7A64"></div><div class="swatch-meta"><span class="swatch-name">Driftwood</span><span class="swatch-hex">#8A7A64</span></div></div>
+      </div>
+
+      <h3 class="eyebrow" style="margin:var(--s-8) 0 var(--s-3);">Signals</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#FF7A59"></div><div class="swatch-meta"><span class="swatch-name">Coral — accent</span><span class="swatch-hex">#FF7A59</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#D95A3A"></div><div class="swatch-meta"><span class="swatch-name">Ember — pressed</span><span class="swatch-hex">#D95A3A</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#5E7D4F"></div><div class="swatch-meta"><span class="swatch-name">Kelp — firing</span><span class="swatch-hex">#5E7D4F</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E5A33D"></div><div class="swatch-meta"><span class="swatch-name">Amber — fair</span><span class="swatch-hex">#E5A33D</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#7A3B5C"></div><div class="swatch-meta"><span class="swatch-name">Storm — poor</span><span class="swatch-hex">#7A3B5C</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section id="type">
+    <div class="container">
+      <div class="section-head">
+        <h2>Typography</h2>
+        <span class="eyebrow">Fraunces · Inter · JetBrains Mono</span>
+      </div>
+      <p class="lede" style="margin-bottom: var(--s-8);">
+        A serif display pair gives numerics an editorial, almanac-like feel.
+        Inter handles UI and body text. Mono sets tabular data where columns
+        need to align to the pixel.
+      </p>
+
+      <div class="card card-lg">
+        <div class="type-row"><span class="label">Display</span><span style="font-family:var(--font-display); font-weight:300; font-style:italic; font-size:var(--fs-3xl); line-height:1;">The swell is building.</span><span class="meta">Fraunces · 48 · italic 300</span></div>
+        <div class="type-row"><span class="label">Metric</span><span style="font-family:var(--font-display); font-weight:300; font-size:var(--fs-4xl); line-height:1; letter-spacing:-0.02em;">4.2<span style="font-family:var(--font-sans); font-size:var(--fs-md); color:var(--surface-dim); margin-left:6px;">ft</span></span><span class="meta">Fraunces · 72 · 300</span></div>
+        <div class="type-row"><span class="label">Heading</span><span style="font-family:var(--font-display); font-weight:400; font-size:var(--fs-xl); letter-spacing:-0.02em;">Rincon, CA</span><span class="meta">Fraunces · 28 · 400</span></div>
+        <div class="type-row"><span class="label">Lead</span><span style="font-size:var(--fs-md); color:var(--surface-dim);">Clean lines from 240° at a 14s period.</span><span class="meta">Inter · 18 · 400</span></div>
+        <div class="type-row"><span class="label">Body</span><span>The tide drops through the morning, favoring the outside reef.</span><span class="meta">Inter · 16 · 400</span></div>
+        <div class="type-row"><span class="label">Label</span><span class="eyebrow">Primary swell · NW</span><span class="meta">Inter · 12 · 600 caps</span></div>
+        <div class="type-row"><span class="label">Data</span><span class="mono">06:14  ·  3.1ft @ 14s  ·  240°</span><span class="meta">JetBrains Mono · 16</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <div class="container">
+      <div class="section-head">
+        <h2>Components</h2>
+        <span class="eyebrow">Core Library</span>
+      </div>
+
+      <!-- Buttons -->
+      <h3 class="eyebrow" style="margin-bottom: var(--s-3);">Buttons</h3>
+      <div class="card card-lg">
+        <div class="row">
+          <button class="btn btn-primary">Log a session</button>
+          <button class="btn">Save spot</button>
+          <button class="btn btn-ghost">Cancel</button>
+          <button class="btn btn-sm">Small</button>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <h3 class="eyebrow" style="margin:var(--s-8) 0 var(--s-3);">Status &amp; Ratings</h3>
+      <div class="card card-lg">
+        <div class="row" style="flex-wrap: wrap; gap: var(--s-3);">
+          <span class="badge badge-firing">Firing</span>
+          <span class="badge badge-good">Good</span>
+          <span class="badge badge-fair">Fair</span>
+          <span class="badge badge-poor">Blown out</span>
+          <span class="badge badge-live"><span class="dot"></span> Live cam</span>
+          <span class="badge">Local favorite</span>
+        </div>
+        <div class="row mt-6" style="gap: var(--s-8);">
+          <div class="stack">
+            <span class="eyebrow">Poor</span>
+            <div class="rating" data-value="1"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="stack">
+            <span class="eyebrow">Fair</span>
+            <div class="rating" data-value="2"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="stack">
+            <span class="eyebrow">Good</span>
+            <div class="rating" data-value="4"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="stack">
+            <span class="eyebrow">Firing</span>
+            <div class="rating" data-value="5"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data tiles -->
+      <h3 class="eyebrow" style="margin:var(--s-8) 0 var(--s-3);">Data Tiles</h3>
+      <div class="cols-4">
+        <div class="tile">
+          <div class="eyebrow">Wave</div>
+          <div class="value">3–4<span class="unit">ft</span></div>
+          <div class="sub">Chest to head high</div>
+        </div>
+        <div class="tile">
+          <div class="eyebrow">Period</div>
+          <div class="value">14<span class="unit">s</span></div>
+          <div class="sub">Long, organized</div>
+        </div>
+        <div class="tile">
+          <div class="eyebrow">Wind</div>
+          <div class="value">6<span class="unit">kt</span></div>
+          <div class="sub">Light offshore · ENE</div>
+        </div>
+        <div class="tile">
+          <div class="eyebrow">Water</div>
+          <div class="value">58<span class="unit">°F</span></div>
+          <div class="sub">4/3 suit weather</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">Tideline · a design exploration · view the <a href="app.html">prototype</a>.</div>
+</body>
+</html>
